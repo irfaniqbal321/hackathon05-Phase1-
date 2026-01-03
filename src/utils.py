@@ -1,8 +1,20 @@
+import os
+import platform
+import subprocess
+import ctypes
 from typing import Optional
 from datetime import datetime
-import subprocess
-import platform
-import os
+
+def enable_ansi():
+    """Enables ANSI escape sequences on Windows 10+ consoles."""
+    if platform.system() == "Windows":
+        kernel32 = ctypes.windll.kernel32
+        # ENABLE_VIRTUAL_TERMINAL_PROCESSING = 0x0004
+        # STD_OUTPUT_HANDLE = -11
+        handle = kernel32.GetStdHandle(-11)
+        mode = ctypes.c_uint()
+        kernel32.GetConsoleMode(handle, ctypes.byref(mode))
+        kernel32.SetConsoleMode(handle, mode.value | 0x0004)
 
 try:
     from dateutil import parser

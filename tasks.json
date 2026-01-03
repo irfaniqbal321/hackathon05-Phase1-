@@ -66,6 +66,206 @@
       "tags": [],
       "due_date": null,
       "recurrence": null
+    },
+    {
+      "id": 7,
+      "description": "Buy groceries",
+      "status": "pending",
+      "created_at": "2026-01-03T07:29:03.631537+00:00",
+      "updated_at": "2026-01-03T07:29:03.631537+00:00",
+      "priority": "high",
+      "tags": [
+        "food",
+        "shopping"
+      ],
+      "due_date": null,
+      "recurrence": null
+    },
+    {
+      "id": 8,
+      "description": "Finish project report",
+      "status": "pending",
+      "created_at": "2026-01-03T07:29:03.660957+00:00",
+      "updated_at": "2026-01-03T07:29:03.660957+00:00",
+      "priority": "high",
+      "tags": [
+        "work",
+        "deadline"
+      ],
+      "due_date": null,
+      "recurrence": null
+    },
+    {
+      "id": 9,
+      "description": "Call Mom",
+      "status": "pending",
+      "created_at": "2026-01-03T07:29:03.691418+00:00",
+      "updated_at": "2026-01-03T07:29:03.691418+00:00",
+      "priority": "medium",
+      "tags": [
+        "personal"
+      ],
+      "due_date": null,
+      "recurrence": null
+    },
+    {
+      "id": 10,
+      "description": "Gym workout",
+      "status": "pending",
+      "created_at": "2026-01-03T07:29:03.726359+00:00",
+      "updated_at": "2026-01-03T07:29:03.726359+00:00",
+      "priority": "medium",
+      "tags": [
+        "health"
+      ],
+      "due_date": null,
+      "recurrence": null
+    },
+    {
+      "id": 11,
+      "description": "Read a book",
+      "status": "pending",
+      "created_at": "2026-01-03T07:29:03.761720+00:00",
+      "updated_at": "2026-01-03T07:29:03.761720+00:00",
+      "priority": "low",
+      "tags": [
+        "hobby"
+      ],
+      "due_date": null,
+      "recurrence": null
+    },
+    {
+      "id": 12,
+      "description": "Water the plants",
+      "status": "pending",
+      "created_at": "2026-01-03T07:29:03.791666+00:00",
+      "updated_at": "2026-01-03T07:29:03.791666+00:00",
+      "priority": "low",
+      "tags": [
+        "home"
+      ],
+      "due_date": null,
+      "recurrence": null
+    },
+    {
+      "id": 13,
+      "description": "Pay electricity bill",
+      "status": "pending",
+      "created_at": "2026-01-03T07:29:03.818228+00:00",
+      "updated_at": "2026-01-03T07:29:03.818228+00:00",
+      "priority": "high",
+      "tags": [
+        "finance"
+      ],
+      "due_date": null,
+      "recurrence": null
+    },
+    {
+      "id": 14,
+      "description": "Team meeting",
+      "status": "pending",
+      "created_at": "2026-01-03T07:29:03.850635+00:00",
+      "updated_at": "2026-01-03T07:29:03.850635+00:00",
+      "priority": "medium",
+      "tags": [
+        "work"
+      ],
+      "due_date": "2026-01-07T14:00:00",
+      "recurrence": null
+    },
+    {
+      "id": 15,
+      "description": "Update portfolio",
+      "status": "pending",
+      "created_at": "2026-01-03T07:29:03.878885+00:00",
+      "updated_at": "2026-01-03T07:29:03.878885+00:00",
+      "priority": "medium",
+      "tags": [
+        "career"
+      ],
+      "due_date": null,
+      "recurrence": null
+    },
+    {
+      "id": 16,
+      "description": "Doctor appointment",
+      "status": "pending",
+      "created_at": "2026-01-03T07:29:03.912535+00:00",
+      "updated_at": "2026-01-03T07:29:03.912535+00:00",
+      "priority": "high",
+      "tags": [
+        "health"
+      ],
+      "due_date": "2026-01-09T00:00:00",
+      "recurrence": null
+    },
+    {
+      "id": 17,
+      "description": "Buy birthday gift",
+      "status": "pending",
+      "created_at": "2026-01-03T07:29:03.949685+00:00",
+      "updated_at": "2026-01-03T07:29:03.949685+00:00",
+      "priority": "medium",
+      "tags": [
+        "personal",
+        "shopping"
+      ],
+      "due_date": null,
+      "recurrence": null
+    },
+    {
+      "id": 18,
+      "description": "Clean the garage",
+      "status": "pending",
+      "created_at": "2026-01-03T07:29:03.982403+00:00",
+      "updated_at": "2026-01-03T07:29:03.982403+00:00",
+      "priority": "low",
+      "tags": [
+        "home"
+      ],
+      "due_date": "2026-01-03T00:00:00",
+      "recurrence": null
+    },
+    {
+      "id": 19,
+      "description": "Learn Python decorators",
+      "status": "pending",
+      "created_at": "2026-01-03T07:29:04.012782+00:00",
+      "updated_at": "2026-01-03T07:29:04.012782+00:00",
+      "priority": "medium",
+      "tags": [
+        "study",
+        "coding"
+      ],
+      "due_date": null,
+      "recurrence": null
+    },
+    {
+      "id": 20,
+      "description": "Plan weekend trip",
+      "status": "pending",
+      "created_at": "2026-01-03T07:29:04.045344+00:00",
+      "updated_at": "2026-01-03T07:29:04.045344+00:00",
+      "priority": "low",
+      "tags": [
+        "travel"
+      ],
+      "due_date": "2026-01-08T00:00:00",
+      "recurrence": null
+    },
+    {
+      "id": 21,
+      "description": "Fix leaky faucet",
+      "status": "pending",
+      "created_at": "2026-01-03T07:29:04.077206+00:00",
+      "updated_at": "2026-01-03T07:29:04.077206+00:00",
+      "priority": "medium",
+      "tags": [
+        "home",
+        "repair"
+      ],
+      "due_date": null,
+      "recurrence": null
     }
   ]
 }

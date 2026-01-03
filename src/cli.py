@@ -5,22 +5,24 @@ from src import services, utils
 
 def print_banner():
     banner = r"""
- ______   ______   ______   ______    ____    ____  
-/\  ___\ /\  ___\ /\  __ \ /\  __ \  /\  _`\ /\  _`\
-\ \ \__/ \ \ \__/ \ \ \/\ \ \ \/\_\ \ \/\ \ \ \L\ \
- \ \  __\ \ \  __\ \ \ \ \ \ \ \/_/_
-  \ \ \__/  \ \ \__/ \ \ \_\ \ \ \L\ \ \ \_\ \ \ \L\ \
-   \ \_____
-    \/_____/  \/_____/  \______\ \/_____/  \/_____/  \/_____/
-    "
-    print(f"\033[96m{banner}\033[0m")
-    print(f"\033[92m{'Made by Irfan':^70}\033[0m")
+  ____                      _   _____      ____       
+ / ___| _ __ ___   __ _ _ __| |_|_   _|__ |  _ \  ___  
+ \___ \| '_ ` _ \ / _` | '__| __| | |/ _ \| | | |/ _ \ 
+  ___) | | | | | | (_| | |  | |_  | | (_) | |_| | (_) |
+ |____/|_| |_| |_|\__,_|_|   \__| |_|\___/|____/ \___/ 
+    """
+    print(f"\033[95m{banner}\033[0m")
+    print(f"\033[94m{'──────────────────────────────────────────────────────────────':^70}\033[0m")
+    print(f"\033[92m{'Advanced Smart Todo CLI v2.0':^70}\033[0m")
+    print(f"\033[94m{'──────────────────────────────────────────────────────────────':^70}\033[0m")
 
 def setup_parser():
     parser = argparse.ArgumentParser(description="MyTodoApp - Simple CLI Todo List")
     parser.add_argument("--no-banner", action="store_true", help="Suppress the ASCII banner")
     
-    subparsers = parser.add_parser("add", help="Add a new task")
+    subparsers = parser.add_subparsers(dest="command", help="Available commands")
+    
+    add_parser = subparsers.add_parser("add", help="Add a new task")
     add_parser.add_argument("description", help="Task description")
     add_parser.add_argument("--priority", choices=["high", "medium", "low"], default="medium", help="Set task priority")
     add_parser.add_argument("--tags", help="Comma-separated tags")
@@ -71,24 +73,40 @@ def handle_search(args):
 
 def display_tasks(tasks):
     if not tasks:
-        print("No tasks found.")
+        print("\n\033[93mℹ No tasks found. Add some using 'add' command!\033[0m")
         return
-    print(f"{ 'ID':<4} {'Status':<12} {'Prio':<12} {'Due':<18} {'Description'}")
-    print("-" * 70)
+    
+    print(f"\n\033[1m{'ID':<5} {'Status':<10} {'Prio':<10} {'Due Date':<15} {'Description'}\033[0m")
+    print("\033[90m" + "─" * 80 + "\033[0m")
+    
     for t in tasks:
-        status_mark = "\033[92m[x]\033[0m" if t.status == "completed" else "\033[91m[ ]\033[0m"
-        prio = t.priority or "medium"
-        if prio == "high":
-            prio_color = "\033[91m"
-        elif prio == "medium":
-            prio_color = "\033[93m"
+        # Status icon and color
+        if t.status == "completed":
+            status_display = "\033[92m✔ DONE\033[0m"
         else:
-            prio_color = "\033[92m"
+            status_display = "\033[91m○ TODO\033[0m"
+            
+        # Priority color
+        prio = (t.priority or "medium").lower()
+        if prio == "high":
+            prio_display = f"\033[91m{'HIGH':<10}\033[0m"
+        elif prio == "medium":
+            prio_display = f"\033[93m{'MED':<10}\033[0m"
+        else:
+            prio_display = f"\033[92m{'LOW':<10}\033[0m"
         
-        due = utils.format_date(t.due_date) if t.due_date else "-"
-        print(f"{t.id:<4} {status_mark:<12} {prio_color}{prio:<12}\033[0m {due:<18} {t.description}")
+        due = utils.format_date(t.due_date) if t.due_date else "No deadline"
+        
+        print(f"{str(t.id):<5} {status_display:<20} {prio_display} {due:<15} {t.description}")
+        
         if t.tags:
-            print(f"     Tags: {', '.join(t.tags)}")
+            tags_str = "\033[96m" + " ".join([f"#{tag}" for tag in t.tags]) + "\033[0m"
+            print(f"{'':<5} \033[90m└─ Tags:\033[0m {tags_str}")
+        if hasattr(t, 'recurrence') and t.recurrence:
+            print(f"{'':<5} \033[90m└─ Recurrence:\033[0m \033[94m{t.recurrence}\033[0m")
+    
+    print("\033[90m" + "─" * 80 + "\033[0m")
+    print(f"\033[90mTotal: {len(tasks)} tasks\033[0m\n")
 
 def handle_update(args):
     tags = [t.strip() for t in args.tags.split(",")] if args.tags else None
